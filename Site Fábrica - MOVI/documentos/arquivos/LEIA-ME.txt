@@ -1,1 +1,0 @@
-Coloque os arquivos PDF desta página nesta pasta. Depois, adicione cada documento ao ../manifest.json.
