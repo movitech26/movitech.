@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05091f">
+  <meta name="description" content="Documentação da MOVI">
+  <title>Documentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="documentos.css">
+  <link rel="icon" type="image/png" href="assets/icon-movi.png">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html#inicio" aria-label="MOVI — início"><img src="assets/movi-logo.png" alt="MOVI"></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav">
+      <a href="index.html#conceito">A MOVI</a>
+      <a href="index.html#projetos">Projetos</a>
+      <a href="index.html#metodo">Processo</a>
+      <a href="index.html#equipe">Equipe</a>
+      <a class="nav-docs active" href="documentos.html">Documentos <span>↗</span></a>
+      <a class="nav-cta" href="index.html#contato">Vamos conversar <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main class="docs-main">
+    <section class="docs-hero">
+      <div class="docs-orbit orbit-a"></div><div class="docs-orbit orbit-b"></div>
+      <div class="docs-hero-copy">
+        <div class="eyebrow"><i></i> MOVI <span>·</span> CENTRAL DE ARQUIVOS</div>
+        <p class="docs-overline">CONHECIMENTO COMPARTILHADO</p>
+        <h1>Documentação<br><span class="gradient-text">Movi</span></h1>
+        <p class="docs-lead">Um espaço para reunir materiais, registros e documentos que acompanham a construção dos nossos projetos.</p>
+        <a class="docs-back" href="index.html">← Voltar para a página inicial</a>
+      </div>
+      <div class="docs-hero-mark"><div class="doc-stack"><span>PDF</span><span>DOC</span><span>PI</span></div><div class="doc-orbit-dot"></div></div>
+      <div class="docs-hero-foot"><span>ARQUIVOS · REGISTROS · MATERIAIS</span><span>ACESSO CENTRALIZADO <b>↗</b></span></div>
+    </section>
+
+    <section class="docs-content">
+      <div class="docs-section-head">
+        <div><div class="section-index">01 / Documentos</div><h2>Biblioteca de<br><span class="gradient-text">Documentos</span></h2></div>
+        <p>Consulte os arquivos disponibilizados pela equipe. Selecione uma categoria ou pesquise pelo nome do documento.</p>
+      </div>
+      <div class="docs-toolbar">
+        <label class="search-box"><span>⌕</span><input id="search-docs" type="search" placeholder="Buscar documento..." aria-label="Buscar documento"></label>
+        <div class="filter-list" id="filters" aria-label="Filtrar documentos">
+          <button class="filter active" data-filter="Todos">Todos</button>
+          <button class="filter" data-filter="Relatórios">Relatórios</button>
+          <button class="filter" data-filter="Apresentações">Apresentações</button>
+          <button class="filter" data-filter="Registros">Registros</button>
+          <button class="filter" data-filter="Outros">Outros</button>
+        </div>
+      </div>
+      <div class="docs-count"><span id="result-count">0 DOCUMENTOS</span><span>ATUALIZADO PELA EQUIPE MOVI</span></div>
+      <div class="documents-grid" id="documents-grid" aria-live="polite"></div>
+      <div class="docs-empty" id="docs-empty" hidden>
+        <div class="empty-icon">⌁</div><h3>Nenhum documento por aqui.</h3>
+        <p>Não encontramos arquivos para esse filtro. Tente outra busca ou volte para “Todos”.</p>
+        <button class="reset-filter" id="reset-filter">Limpar filtros</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="index.html#inicio" class="footer-brand"><img src="assets/movi-logo.png" alt="MOVI"></a>
+    <a href="#" class="back-top">VOLTAR AO TOPO ↑</a>
+    <small>© <span id="year"></span> MOVI. Todos os direitos reservados.</small>
+  </footer>
+  <script src="script.js"></script>
+  <script src="documentos.js"></script>
+</body>
+</html>
