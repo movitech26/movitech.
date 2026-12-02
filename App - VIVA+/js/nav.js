@@ -33,6 +33,15 @@ if (sessionStorage.getItem('acessoLiberado') !== 'sim') {
                 botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
             });
 
+            //Sair da conta
+
+            const botaoSair = document.getElementById('botao-sair');
+
+            botaoSair.addEventListener ('click', () => {
+                sessionStorage.removeItem('acessoLiberado');
+
+                window.location.replace('login.html');
+            });
 
         })
 

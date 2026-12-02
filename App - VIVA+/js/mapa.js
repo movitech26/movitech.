@@ -4,7 +4,7 @@ const locais = [
         nome: "Ciclovia - Via parque",
         endereco: "Endereço a cadastrar",
         categoria: "Ciclovia",
-        imagem: "depois vou incluir",
+        imagem: "../img/img-cards/ciclovia-via-parque.png",
         icone:"🚴"
     },
     {
@@ -12,7 +12,7 @@ const locais = [
         nome: "Ciclovia — Açude de Tabocas",
         endereco: "Entorno do Açude Tabocas, Caruaru-PE",
         categoria: "Ciclovia",
-        imagem: "depois vou incluir",
+        imagem: "../img/img-cards/ciclovia-tabocas.png",
         icone: "🚴"
     },
     {
@@ -20,7 +20,7 @@ const locais = [
         nome: "Pista de Skate — Parque da Cidade",
         endereco: "Parque da Cidade, Caruaru-PE",
         categoria: "Pistas de Skate",
-        imagem: "depois vou incluir",
+        imagem: "../img/img-cards/pista-skate.png",
         icone: "🛹"
     },
     {
@@ -28,7 +28,7 @@ const locais = [
         nome: "Quadra de Areia — Praça da Saudade",
         endereco: "Praça da Saudade, Centro, Caruaru-PE",
         categoria: "Quadras de Areia",
-        imagem: "depois vou incluir",
+        imagem: "../img/img-cards/quadra-areia.png",
         icone: "🏐"
     },
     {
@@ -36,7 +36,7 @@ const locais = [
         nome: "Academia ao Ar Livre — Parque 18 de Maio",
         endereco: "Parque 18 de Maio, Caruaru-PE",
         categoria: "Academias",
-        imagem: "depois vou incluir",
+        imagem: "../img/img-cards/academia-ar-livre.png",
         icone: "🏋️"
     },
     {
@@ -44,7 +44,7 @@ const locais = [
         nome: "Quadra de Basquete — Ginásio Municipal",
         endereco: "Ginásio Municipal, Caruaru-PE",
         categoria: "Basquete",
-        imagem: "depois vou incluir",
+        imagem: "../img/img-cards/quadra-basquete.png",
         icone: "🏀"
     }
 ]
@@ -52,6 +52,13 @@ const locais = [
 const campoPesquisa = document.getElementById("campo-da-pesquisa");
 
 let categoriaAtual = "Todos";
+
+function normalizarTexto(texto) {
+    return texto.normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
 function mostrarcards (categoria) {
     const container = document.getElementById("lista-de-cards");
@@ -64,17 +71,30 @@ function mostrarcards (categoria) {
         filtrados = locais.filter(local => local.categoria === categoria)
     }
 
-    const pesquisa = campoPesquisa.value.toLowerCase().trim();
+    const pesquisa = normalizarTexto(campoPesquisa.value);
 
-    filtrados = filtrados.filter(local => 
-        local.nome.toLowerCase().includes(pesquisa) ||
-        local.endereco.toLowerCase().includes(pesquisa) ||
-        local.categoria.toLowerCase().includes(pesquisa)
+    filtrados = filtrados.filter(local =>
+        normalizarTexto(local.nome).includes(pesquisa) ||
+        normalizarTexto(local.endereco).includes(pesquisa) ||
+        normalizarTexto(local.categoria).includes(pesquisa)
     );
 
     textoQuantidade.textContent = `${filtrados.length} locais encontrados`;
 
     container.innerHTML = '';
+
+    if (filtrados.length === 0) {
+
+        container.innerHTML = `
+            <div class="nenhum-local">
+                <span>🔍</span>
+                <h3>Nenhum local encontrado</h3>
+                <p>Tente pesquisar outro nome ou selecionar uma categoria diferente.</p>
+            </div>
+        `;
+
+        return;
+    }
 
     filtrados.forEach (local =>  {
         const card = document.createElement('div');

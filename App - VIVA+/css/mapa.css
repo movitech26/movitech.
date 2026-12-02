@@ -93,6 +93,32 @@
     margin-bottom: 16px;
 }
 
+/* Mensagem de pesquisa sem resultados */
+
+.nenhum-local {
+    background-color: #101b36;
+    border: 1px solid #173d78;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.nenhum-local span {
+    font-size: 32px;
+}
+
+.nenhum-local h3 {
+    color: white;
+    font-size: 16px;
+    margin: 12px 0 8px;
+}
+
+.nenhum-local p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 0;
+}
+
 .cards {
     display: flex;
     flex-direction: column;
