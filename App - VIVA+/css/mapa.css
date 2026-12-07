@@ -195,3 +195,11 @@
     }
 }
 
+#mapa {
+    width: 100% !important;
+    height: 600px !important; /* Forçando a altura */
+    min-height: 600px !important;
+    background-color: #ddd; /* Só pra vc ver se o espaço existe */
+    z-index: 1;
+}
+

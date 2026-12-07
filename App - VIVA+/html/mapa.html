@@ -8,11 +8,11 @@
     <link rel="stylesheet" href="../css/nav.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/mapa.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
-<header>
 
-</header>
 <body>
+    <header></header>
     <div id="cabecalhonav"></div>
 
     <section>
@@ -42,14 +42,13 @@
         </div>
 
         <div class="area-mapa">
-            <div class="mapa-placeholder">
-                <p>📍 Mapa de Caruaru</p>
-                <p style="font-size: 13px; opacity: 0.6;">Aqui vai o mapa depois</p> <!--trecho por enquanto-->
+            <div id="mapa">   
             </div>
         </div>
 
     </section>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="../js/nav.js"></script>
     <script src="../js/mapa.js"></script>
 </body>
